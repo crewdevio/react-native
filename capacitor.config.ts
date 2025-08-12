@@ -1,15 +1,9 @@
 import type { CapacitorConfig } from "@capacitor/cli";
 
 const config: CapacitorConfig = {
-  appId: "com.react.app",
-  appName: "react-native",
-  bundledWebRuntime: true,
+  appId: "com.example.application",
+  appName: "react-native-app",
   webDir: "dist",
-  plugins: {
-    SplashScreen: {
-      launchShowDuration: 1000,
-    },
-  },
 };
 
 export default config;

@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">react-native</string>
-    <string name="title_activity_main">react-native</string>
-    <string name="package_name">com.react.app</string>
-    <string name="custom_url_scheme">com.react.app</string>
+    <string name="app_name">react-native-app</string>
+    <string name="title_activity_main">react-native-app</string>
+    <string name="package_name">com.example.application</string>
+    <string name="custom_url_scheme">com.example.application</string>
 </resources>

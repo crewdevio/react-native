@@ -1,13 +1,15 @@
-import { defineCustomElements } from "@ionic/pwa-elements/loader";
-import ReactDOM from "react-dom/client";
-import App from "./App.tsx";
-import React from "react";
-import "./app.css";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router";
+import { queryClient } from "@/api/init";
 
-defineCustomElements(window);
+import { Router } from "@/router";
+import "@/index.css";
 
-ReactDOM.createRoot(document.getElementById("app")!).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
+createRoot(document.getElementById("root")!).render(
+  <BrowserRouter>
+    <QueryClientProvider client={queryClient}>
+      <Router />
+    </QueryClientProvider>
+  </BrowserRouter>,
 );

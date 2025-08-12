@@ -1,32 +1,17 @@
-import { defineConfig, splitVendorChunkPlugin } from "vite";
+import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
-import { fileURLToPath } from "node:url";
+import { defineConfig } from "vite";
+import path from "path";
 
-// https://vitejs.dev/config/
+// https://vite.dev/config/
 export default defineConfig({
-  plugins: [splitVendorChunkPlugin(), react()],
+  plugins: [react(), tailwindcss()],
   resolve: {
-    alias: [
-      {
-        find: "@",
-        replacement: fileURLToPath(new URL("./src", import.meta.url)),
-      },
-      {
-        find: "@components",
-        replacement: fileURLToPath(
-          new URL("./src/components", import.meta.url)
-        ),
-      },
-      {
-        find: "$assets",
-        replacement: fileURLToPath(new URL("./src/assets", import.meta.url)),
-      },
-      {
-        find: "$utils",
-        replacement: fileURLToPath(
-          new URL("./src/lib/utils.ts", import.meta.url)
-        ),
-      },
-    ],
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+      "@assets": path.resolve(__dirname, "./src/assets"),
+      "@public": path.resolve(__dirname, "./src/public"),
+      "@ui": path.resolve(__dirname, "./src/components/ui"),
+    },
   },
 });

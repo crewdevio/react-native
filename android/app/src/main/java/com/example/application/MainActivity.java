@@ -1,4 +1,4 @@
-package com.react.app;
+package com.example.application;
 
 import com.getcapacitor.BridgeActivity;
 
